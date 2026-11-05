@@ -11,5 +11,4 @@ void Consommateur::puiser()
        if (consommated_ressource->getStock() == 0)
        { consommated_ressource.reset(); }
     }
-
 }
