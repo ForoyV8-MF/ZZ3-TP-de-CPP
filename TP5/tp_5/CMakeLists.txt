@@ -20,13 +20,15 @@ endif()
 #----------------------------------------
 # Mandatory: Add any new source files here
 set(sources
+    src/valeur.cpp
+    src/echantillon.cpp
 )
 
 # Optional: Add any new header files here
 set(headers
 	# src/classe.hpp
 	# src/comparateur.hpp
-	# src/echantillon.hpp
+	src/echantillon.hpp
 	# src/histogramme.hpp
 	src/valeur.hpp
 )
@@ -58,7 +60,10 @@ target_link_libraries(tp5_histo_hsv PRIVATE tp_5)
 target_sources(tp5_histo_hsv PRIVATE src/main_histo_hsv.cpp)
 target_include_directories(tp5_histo_hsv PRIVATE dependencies/CImg)
 
-add_executable(sandbox)
+add_executable(sandbox
+        src/valeur.cpp
+        src/echantillon.hpp
+        src/echantillon.cpp)
 target_link_libraries(sandbox PRIVATE tp_5)
 target_sources(sandbox PRIVATE sandbox/main.cpp)
 target_include_directories(sandbox PRIVATE sandbox/src)
