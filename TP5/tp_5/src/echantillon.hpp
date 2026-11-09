@@ -2,7 +2,6 @@
 #define ECHANTILLON_HPP_2026
 
 #include <stdexcept>
-
 #include "valeur.hpp"
 
 class Echantillon

@@ -1,0 +1,20 @@
+#include "classe.hpp"
+
+Classe::Classe() : Classe(0.0, 0.0) {}
+Classe::Classe(double a, double b) : BorneInf(a), BorneSup(b), quantite(0) {}
+
+double Classe::getBorneInf() const { return BorneInf; }
+double Classe::getBorneSup() const { return BorneSup; }
+int Classe::getQuantite() const { return quantite; }
+
+void Classe::setBorneInf(double bound) { BorneInf = bound; }
+void Classe::setBorneSup(double bound) { BorneSup = bound; }
+void Classe::setQuantite(int quantity) { quantite = quantity; }
+
+void Classe::ajouter() { quantite++; }
+
+bool operator<(const Classe & C1, const Classe & C2)
+{ return C1.getQuantite() < C2.getQuantite(); }
+
+bool operator>(const Classe & C1, const Classe & C2)
+{ return C1.getQuantite() > C2.getQuantite(); }

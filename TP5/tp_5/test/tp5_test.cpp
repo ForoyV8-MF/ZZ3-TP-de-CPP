@@ -4,11 +4,12 @@
 
 #include "valeur.hpp"
 #include "echantillon.hpp"
-// #include <histogramme.hpp>
+#include "classe.hpp"
+#include "histogramme.hpp"
 // #include <comparateur.hpp>
 
-// using Histo = Histogramme; // A utiliser pour les tests 12-13
-// using Histo = Histogramme<>; // A utiliser a partir du test 14
+// using Histo = Histogramme; // A utiliser pour les tests 12-13, décommenter ensuite
+using Histo = Histogramme<>; // A utiliser a partir du test 14
 
 // Tests //-----------------------------------------------------------------------------------------
 
@@ -133,7 +134,7 @@ TEST_CASE ( "TP5_Echantillon::Indice" ) {
 }
 
 //#10----------------------------------------------------------------------------------------------- 10
-/* TEST_CASE ( "TP5_Classe::Constructeur" ) {
+TEST_CASE ( "TP5_Classe::Constructeur" ) {
  const double a = 12.0;
  const double b = 24.0;
 
@@ -142,10 +143,10 @@ TEST_CASE ( "TP5_Echantillon::Indice" ) {
  REQUIRE ( c.getBorneInf() == Catch::Approx(a) );
  REQUIRE ( c.getBorneSup() == Catch::Approx(b) );
  REQUIRE ( c.getQuantite() == 0u );
-} */
+}
 
-//----------------------------------------------------------------------------------------------- 11
-/* TEST_CASE ( "TP5_Classe::Accesseurs" ) {
+//#11----------------------------------------------------------------------------------------------- 11
+TEST_CASE ( "TP5_Classe::Accesseurs" ) {
  const double   a = 12.0;
  const double   b = 24.0;
  const unsigned n = 7;
@@ -163,17 +164,18 @@ TEST_CASE ( "TP5_Echantillon::Indice" ) {
  c.ajouter();
 
  REQUIRE ( c.getQuantite() == n+1 );
-} */
+}
 
-//----------------------------------------------------------------------------------------------- 12
-/* TEST_CASE ( "TP5_Histogramme::Constructeur" ) {
- Histo h(5.0,15.0,5);
+//#12----------------------------------------------------------------------------------------------- 12
+TEST_CASE ( "TP5_Histogramme::Constructeur" ) {
+ Histogramme h(5.0,15.0,5);
 
  double bornesInf[] = { 5.0, 7.0,  9.0, 11.0, 13.0 };
  double bornesSup[] = { 7.0, 9.0, 11.0, 13.0, 15.0 };
 
  REQUIRE ( h.getClasses().size() == 5u );
 
+ // Ligne étrange mais nécessaire pour s'assurer de ne pas le placer par COPIE
  REQUIRE ( h.getClasses().begin() == h.getClasses().begin() );
 
  unsigned i = 0;
@@ -184,10 +186,10 @@ TEST_CASE ( "TP5_Echantillon::Indice" ) {
   REQUIRE ( c.getQuantite() == 0u );
   ++i;
  }
-} */
+}
 
-//----------------------------------------------------------------------------------------------- 13
-/* TEST_CASE ( "TP5_Histogramme::Echantillon" ) {
+//#13----------------------------------------------------------------------------------------------- 13
+TEST_CASE ( "TP5_Histogramme::Echantillon" ) {
  double v[] = { 7.0, 9.0, 8.0, 5.0, 10.0, 14.0, 13.0, 6.0, 5.5, 13.5 };
  double n[] = { 3, 2, 2, 0, 3 };
 
@@ -206,10 +208,10 @@ TEST_CASE ( "TP5_Echantillon::Indice" ) {
  for (const Classe & c : h.getClasses()) {
   REQUIRE ( c.getQuantite() == Catch::Approx(n[i++]) );
  }
-} */
+}
 
-//----------------------------------------------------------------------------------------------- 14
-/* TEST_CASE ( "TP5_Histogramme::Generique" ) {
+//#14----------------------------------------------------------------------------------------------- 14
+TEST_CASE ( "TP5_Histogramme::Generique" ) {
  using histo_t = Histogramme<>;
 
  histo_t h(5.0,15.0,5);
@@ -227,7 +229,7 @@ TEST_CASE ( "TP5_Echantillon::Indice" ) {
   REQUIRE ( c.getQuantite() == 0u );
   ++i;
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 15
 /* TEST_CASE ( "TP5_Histogramme::FoncteurGreater" ) {
