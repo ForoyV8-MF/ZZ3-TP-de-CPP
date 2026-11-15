@@ -22,7 +22,7 @@ Valeur Echantillon::getMaximum() const
     if (getTaille() > 0)
         // Solution 3 : Lambda Expression
         return *std::max_element(collec_values.begin(), collec_values.end(),
-             [] (const Valeur & X, const Valeur & Y){ return (X.getNombre() < Y.getNombre()); } );
+             [] (const Valeur & X, const Valeur & Y) { return X.getNombre() < Y.getNombre(); } );
     else
         throw std::domain_error("Taille nulle");
 }

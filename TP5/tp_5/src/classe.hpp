@@ -15,7 +15,7 @@ class Classe
 
         double getBorneInf() const;
         double getBorneSup() const;
-        int getQuantite() const;
+        unsigned int getQuantite() const;
 
         void setBorneInf(double);
         void setBorneSup(double);

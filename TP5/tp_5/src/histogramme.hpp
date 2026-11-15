@@ -1,9 +1,11 @@
 #ifndef HISTOGRAMME_H_2026
 #define HISTOGRAMME_H_2026
 
+#include <iostream>
 #include <vector>
 #include <set>
 #include <functional>
+#include <map>
 
 #include "classe.hpp"
 #include "echantillon.hpp"
@@ -11,18 +13,26 @@
 template <typename T = std::less<Classe>>
 class Histogramme
 {
-    private : std::set<Classe> collec_classes;
+    private :
+        std::set<Classe, T> collec_classes;
+        std::multimap<const Classe, Valeur> collec_pairs;
 
     public :
+        using const_iterator = std::set<Classe, T>::const_iterator;
+
         Histogramme();
         Histogramme(double, double, int);
+        template <typename U> Histogramme(Histogramme<U> &);
 
-        std::set<Classe> & getClasses();
+        std::set<Classe, T> & getClasses();
+        std::multimap<const Classe, Valeur> & getValeurs();
+        auto getValeurs(const Classe &);
 
+        void ajouter(double);
         void ajouter(Valeur &);
         void ajouter(Echantillon &);
 
-        using const_iterator = std::set<Classe>::const_iterator;
+        template <typename U> Histogramme<U> & operator=(const Histogramme<U> &);
 };
 
 template <typename T>
@@ -41,7 +51,28 @@ Histogramme<T>::Histogramme(double bot, double top, int occurences)
 }
 
 template <typename T>
-std::set<Classe> & Histogramme<T>::getClasses() { return collec_classes; }
+template <typename U> // C'est important de séparer
+Histogramme<T>::Histogramme(Histogramme<U> & copied)
+{
+    for (const Classe & C : copied.getClasses())
+        collec_classes.insert(C);
+}
+
+template <typename T>
+std::set<Classe, T> & Histogramme<T>::getClasses() { return collec_classes; }
+
+template <typename T>
+std::multimap<const Classe, Valeur> & Histogramme<T>::getValeurs() { return collec_pairs; }
+
+template <typename T>
+auto Histogramme<T>::getValeurs(const Classe & classe)
+{
+    auto range = collec_pairs.equal_range(classe);
+    return range;
+}
+
+template <typename T>
+void Histogramme<T>::ajouter(double value) { Valeur added(value); ajouter(added); }
 
 template <typename T>
 void Histogramme<T>::ajouter(Valeur & added)
@@ -67,6 +98,8 @@ void Histogramme<T>::ajouter(Valeur & added)
             auto extracted = collec_classes.extract(that);
             extracted.value().ajouter();
             collec_classes.insert(extracted.value());
+            // Pour la multimap
+            collec_pairs.insert(std::pair{extracted.value(), added});
             break;
         }
 
@@ -80,5 +113,10 @@ void Histogramme<T>::ajouter(Echantillon & sample)
     for (int i = 0; i < sample.getTaille(); i++)
         ajouter(sample.getValeur(i));
 }
+
+template<typename T>
+template <typename U> // C'est important de séparer
+Histogramme<U> & Histogramme<T>::operator=(const Histogramme<U> & copied)
+{ copier(copied); return copied; }
 
 #endif

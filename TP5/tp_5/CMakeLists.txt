@@ -24,13 +24,13 @@ set(sources
     src/echantillon.cpp
     src/classe.cpp
 	src/histogramme.cpp
-	# src/comparateur.cpp
+	src/comparateur.cpp
 )
 
 # Optional: Add any new header files here
 set(headers
 	src/classe.hpp
-	# src/comparateur.hpp
+	src/comparateur.hpp
 	src/echantillon.hpp
 	src/histogramme.hpp
 	src/valeur.hpp
