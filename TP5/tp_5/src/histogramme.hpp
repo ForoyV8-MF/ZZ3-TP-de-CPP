@@ -114,9 +114,17 @@ void Histogramme<T>::ajouter(Echantillon & sample)
         ajouter(sample.getValeur(i));
 }
 
-template<typename T>
+template <typename T>
 template <typename U> // C'est important de séparer
 Histogramme<U> & Histogramme<T>::operator=(const Histogramme<U> & copied)
 { copier(copied); return copied; }
+
+// template <typename T>
+// std::ostream & operator<<(std::ostream & ss, Histogramme<T> & h1)
+// {
+//     for (Classe & C : h1.getClasses())
+//         ss << C << std::endl;
+//     return ss;
+// }
 
 #endif

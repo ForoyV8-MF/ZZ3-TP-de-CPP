@@ -271,10 +271,9 @@ TEST_CASE ( "TP5_Histogramme::ComparateurQuantite" ) {
  unsigned i = 0;
 
  for (const Classe & c : h.getClasses()) {
-  // std::cout << "essai" << i << " ";
-  // REQUIRE ( c.getBorneInf() == Catch::Approx(bornesInf[i]) );
-  // REQUIRE ( c.getBorneSup() == Catch::Approx(bornesSup[i]) );
-  // REQUIRE ( c.getQuantite() == quantites[i] );
+  REQUIRE ( c.getBorneInf() == Catch::Approx(bornesInf[i]) );
+  REQUIRE ( c.getBorneSup() == Catch::Approx(bornesSup[i]) );
+  REQUIRE ( c.getQuantite() == quantites[i] );
   ++i;
  }
 }
@@ -302,9 +301,9 @@ TEST_CASE ( "TP5_Histogramme::Conversion" ) {
  unsigned i = 0;
 
  for (const Classe & c : h2.getClasses()) {
-  // REQUIRE ( c.getBorneInf() == Catch::Approx(bornesInf[i]) );
-  // REQUIRE ( c.getBorneSup() == Catch::Approx(bornesSup[i]) );
-  // REQUIRE ( c.getQuantite() == quantites[i] );
+  REQUIRE ( c.getBorneInf() == Catch::Approx(bornesInf[i]) );
+  REQUIRE ( c.getBorneSup() == Catch::Approx(bornesSup[i]) );
+  REQUIRE ( c.getQuantite() == quantites[i] );
   ++i;
  }
 }
@@ -331,7 +330,6 @@ TEST_CASE ( "TP5_Valeurs::Association" ) {
  unsigned i = 0;
 
  for (const std::pair<const Classe,Valeur> & p : h.getValeurs()) {
-  std::cout << "essai" << i << " ";
   REQUIRE ( p.first.getBorneInf() == Catch::Approx(bornesInf[i]) );
   REQUIRE ( p.first.getBorneSup() == Catch::Approx(bornesSup[i]) );
   REQUIRE ( p.second.getNombre() == Catch::Approx(nombres[i]) );

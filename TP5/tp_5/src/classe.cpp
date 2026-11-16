@@ -1,5 +1,8 @@
 #include "classe.hpp"
 
+#include <string>
+#include <ostream>
+
 Classe::Classe() : Classe(0.0, 0.0) {}
 Classe::Classe(double a, double b) : BorneInf(a), BorneSup(b), quantite(0) {}
 
@@ -20,3 +23,10 @@ bool operator<(const Classe & C1, const Classe & C2)
 bool operator>(const Classe & C1, const Classe & C2)
 // { return C1.getQuantite() > C2.getQuantite(); }
 { return C1.getBorneSup() > C2.getBorneSup(); }
+
+// std::ostream & operator<<(std::ostream & ss, const Classe & C)
+// {
+//     ss << '[' << C.getBorneInf() << ', ' << C.getBorneSup()
+//     << '] = ' << C.getQuantite();
+//     return ss;
+// }
