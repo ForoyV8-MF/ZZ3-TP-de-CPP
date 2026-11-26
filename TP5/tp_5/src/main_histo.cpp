@@ -1,4 +1,5 @@
 #include <random>
+#include <sstream>
 
 #include "comparateur.hpp"
 #include "histogramme.hpp"
@@ -16,7 +17,9 @@ int main() {
   Histogramme<> Hist1;
   Hist1.ajouter(rnd_sample1);
 
-  // std::cout << Hist1;
+  std::stringstream ss;
+  // ss << Hist1;
+  std::cout << ss.str() << std::endl;
 
   return 0;
 }

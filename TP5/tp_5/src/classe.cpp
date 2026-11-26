@@ -24,9 +24,9 @@ bool operator>(const Classe & C1, const Classe & C2)
 // { return C1.getQuantite() > C2.getQuantite(); }
 { return C1.getBorneSup() > C2.getBorneSup(); }
 
-// std::ostream & operator<<(std::ostream & ss, const Classe & C)
-// {
-//     ss << '[' << C.getBorneInf() << ', ' << C.getBorneSup()
-//     << '] = ' << C.getQuantite();
-//     return ss;
-// }
+std::ostream & operator<<(std::ostream & ss, const Classe & C)
+{
+    ss << "[" << C.getBorneInf() << ", " << C.getBorneSup()
+    << "] = " << C.getQuantite();
+    return ss;
+}

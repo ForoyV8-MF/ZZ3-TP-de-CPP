@@ -26,7 +26,7 @@ class Classe
 
         friend bool operator<(const Classe &, const Classe &);
         friend bool operator>(const Classe &, const Classe &);
-        // friend std::ostream & operator<<(std::ostream &, const Classe &);
+        friend std::ostream & operator<<(std::ostream &, const Classe &);
 };
 
 #endif

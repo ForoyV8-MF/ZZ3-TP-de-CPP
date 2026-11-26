@@ -25,6 +25,7 @@ class Histogramme
         template <typename U> Histogramme(Histogramme<U> &);
 
         std::set<Classe, T> & getClasses();
+        std::set<Classe, T> & getClasses() const;
         std::multimap<const Classe, Valeur> & getValeurs();
         auto getValeurs(const Classe &);
 
@@ -33,6 +34,7 @@ class Histogramme
         void ajouter(Echantillon &);
 
         template <typename U> Histogramme<U> & operator=(const Histogramme<U> &);
+        // friend std::ostream & operator<<(std::ostream &, const Histogramme<T> &);
 };
 
 template <typename T>
@@ -60,6 +62,9 @@ Histogramme<T>::Histogramme(Histogramme<U> & copied)
 
 template <typename T>
 std::set<Classe, T> & Histogramme<T>::getClasses() { return collec_classes; }
+
+template <typename T>
+std::set<Classe, T> & Histogramme<T>::getClasses() const { return collec_classes; }
 
 template <typename T>
 std::multimap<const Classe, Valeur> & Histogramme<T>::getValeurs() { return collec_pairs; }
@@ -119,12 +124,12 @@ template <typename U> // C'est important de séparer
 Histogramme<U> & Histogramme<T>::operator=(const Histogramme<U> & copied)
 { copier(copied); return copied; }
 
-// template <typename T>
-// std::ostream & operator<<(std::ostream & ss, Histogramme<T> & h1)
-// {
-//     for (Classe & C : h1.getClasses())
-//         ss << C << std::endl;
-//     return ss;
-// }
+template <typename T>
+std::ostream & operator<<(std::ostream & ss, const Histogramme<T> & h1)
+{
+    for (const Classe & C : h1.getClasses())
+        ss << C << std::endl;
+    return ss;
+}
 
 #endif
